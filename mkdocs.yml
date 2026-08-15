@@ -1,0 +1,65 @@
+site_name: Evergreen Power Platform
+site_description: Sustainable patterns and guidance for Power Automate, Power Apps, Copilot/AI Builder, and Dataverse — focused on green, resource-efficient low-code & AI.
+site_author: Evergreen Power Platform
+repo_url: https://github.com/calsora/evergreen-power-platform
+theme:
+  name: material
+  logo: images/eco.svg
+  favicon: images/eco.svg
+  # Palette: light default + slate dark. Primary/accent set to built-ins and further themed via extra CSS.
+  palette:
+    - scheme: default
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/white-balance-sunny
+        name: Switch to light mode
+  font:
+    text: Poppins
+  language: en
+  # Enable useful Material features for documentation UX and code blocks
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.instant
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+  # Extra CSS to enforce Power Platform Green branding
+  extra_css:
+    - stylesheets/extra.css
+copyright: Copyright &copy; 2026 Calum Harrison v.1.1
+nav:
+  - Getting Started: index.md
+  - Power Automate:
+    - Overview: power-automate/index.md
+    - "Trigger Conditions (PA-001)": power-automate/trigger-conditions.md
+    - "OData Select & Top (PA-002)": power-automate/odata-select-top.md
+    - "Batching Requests (PA-003)": power-automate/batching-requests.md
+  - Power Apps:
+    - Overview: power-apps/index.md
+  - Copilot & AI Builder:
+    - Overview: copilot-ai/index.md
+    - "Token Minimisation (AI-001)": copilot-ai/token-minimization.md
+    - "Output Caching (AI-002)": copilot-ai/output-caching.md
+  - Dataverse:
+    - Overview: dataverse/index.md
+    - "Column Selection Minimisation (DV-001)": dataverse/column-selection-minimization.md
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/calsora/evergreen-power-platform
+
+# Use strict mode for building to help contributor feedback (optional)
+strict: false
