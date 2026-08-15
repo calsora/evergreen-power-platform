@@ -1,0 +1,83 @@
+/* Brand: Microsoft Power Platform Green */
+:root {
+  --pp-green: #107C41;
+  --pp-green-600: #0e6f3a;
+  --pp-green-700: #0b5f31;
+  --md-primary-fg: var(--pp-green);
+  --md-primary-500: var(--pp-green);
+  --md-primary-600: var(--pp-green-600);
+  --md-primary-700: var(--pp-green-700);
+  --md-accent-fg: var(--pp-green);
+  --md-sys-color-primary: var(--pp-green);
+}
+
+/* Apply brand green to primary interactive elements */
+.md-header,
+.md-header .md-logo,
+.md-nav__title,
+.md-footer {
+  --md-sys-color-primary: var(--pp-green);
+}
+
+/* Active nav item and hover */
+.md-nav__link--active,
+.md-nav__link:hover {
+  color: white;
+  background-color: var(--pp-green-600);
+  border-radius: 6px;
+}
+
+/* Primary buttons and links */
+.md-button--primary,
+a.md-button--primary {
+  background-color: var(--pp-green) !important;
+  border-color: var(--pp-green) !important;
+  color: #fff !important;
+}
+
+/* Code copy button - match brand tint */
+.md-clipboard {
+  background-color: rgba(16, 124, 65, 0.06);
+  color: var(--pp-green);
+}
+
+/* Callouts / admonitions - give a soft left border in brand color */
+.md admonition,
+.md-typeset .admonition {
+  border-left: 4px solid var(--pp-green);
+  padding-left: 1em;
+}
+
+/* Color tweaks for dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pp-green-contrast: #dff6e9;
+  }
+  body[data-md-color-scheme="dark"] .md-nav__link--active,
+  body[data-md-color-scheme="dark"] .md-nav__link:hover {
+    background-color: var(--pp-green-700);
+  }
+  body[data-md-color-scheme="dark"] .md-header,
+  body[data-md-color-scheme="dark"] .md-footer {
+    background-color: rgba(16,124,65,0.06);
+  }
+}
+
+/* Accessibility: focus ring with brand color */
+:focus {
+  outline-color: var(--pp-green-600);
+  outline-style: solid;
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+
+/* Small utility: badges/labels using brand */
+.badge-pp {
+  display: inline-block;
+  padding: .15em .5em;
+  border-radius: .35rem;
+  background: var(--pp-green);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85em;
+}
