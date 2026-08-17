@@ -35,23 +35,14 @@ theme:
   # Extra CSS to enforce Power Platform Green branding
   extra_css:
     - stylesheets/extra.css
-copyright: Copyright &copy; 2026 Calum Harrison v.1.1
+copyright: Copyright &copy; 2026 Calum Harrison v.1.2
 nav:
   - Getting Started: index.md
   - Power Automate:
     - Overview: power-automate/index.md
     - "Trigger Conditions (PA-001)": power-automate/trigger-conditions.md
     - "OData Select & Top (PA-002)": power-automate/odata-select-top.md
-    - "Batching Requests (PA-003)": power-automate/batching-requests.md
-  - Power Apps:
-    - Overview: power-apps/index.md
-  - Copilot & AI Builder:
-    - Overview: copilot-ai/index.md
-    - "Token Minimisation (AI-001)": copilot-ai/token-minimization.md
-    - "Output Caching (AI-002)": copilot-ai/output-caching.md
-  - Dataverse:
-    - Overview: dataverse/index.md
-    - "Column Selection Minimisation (DV-001)": dataverse/column-selection-minimization.md
+    - "Child Flows (PA-003)": power-automate/child-flows.md
 
 plugins:
   - search

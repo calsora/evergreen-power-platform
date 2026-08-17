@@ -1,18 +1,18 @@
 # Trigger Conditions (PA-001)
 
 Impact: **High**  
-Metric: **Reduced Compute Wasted Runs**
+Metric: **Reduced API calls**
 
 ## Problem
 
-Automated flows that are triggered on "create" or "modify" events often wake the runtime for many events that are irrelevant to the downstream action. Each unnecessary wake consumes compute, memory, and external connector quota, multiplying cost and carbon footprint at scale.
+Automated flows that are triggered on "create" or "modify" events often wake the runtime for many events that are irrelevant to the downstream action. Each unnecessary wake creates API calls, multiplying cost and carbon footprint at scale.
 
-Example symptoms:
+### Example symptoms:
 - Flows run multiple times for intermediate field updates.
 - Frequent runs where business logic only needs to run on a small subset of events (e.g., Status becomes Approved).
 - High number of connector calls even when nothing actionable changed.
 
-## Evergreen Pattern — Filter as Early as Possible
+## Filter as Early as Possible
 
 1. Use Trigger Conditions to prevent the flow engine from fully starting for irrelevant events.
 2. When a trigger supports OData-style filter queries (e.g., many connector "Get items" or "When an item is created" connectors), apply filter expressions there to reduce payload.
@@ -58,16 +58,7 @@ Trigger condition (detect state change to Approved)
 | Connector-level filtering only (e.g., OData) | Medium — fewer records returned, runtime still wakes for trigger | 6/10 |
 | Trigger conditions + connector-level filtering (combined) | Low — runtime rarely wakes and only for relevant events | 9/10 |
 
-## Tip
-
-> [!tip]
-> When using trigger conditions that reference previous values, ensure that your connector exposes the previous value (e.g., using change tracking or the trigger's "previous" context). If not available, add a minimal stability check in the flow to avoid misses.
-
 ## Measurement and rollout
 - Start by instrumenting baseline metrics: runs per day, average duration, connector calls per run.
 - Apply the pattern to one flow, measure reductions in runs and cost, and then iterate.
 - Track "Green Score" as a simple composite of runs, duration, and data transfer.
-
-## Related patterns
-- OData Select & Top (PA-002)
-- Batching Requests (PA-003)
